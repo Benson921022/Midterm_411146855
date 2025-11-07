@@ -31,8 +31,8 @@ def print_student():
     print ('-'*30)
 
 # new a button: Print
-botton_print = tk.Button(root, text='Print', command=print_student)
-botton_print.pack(pady=15)
+button_print = tk.Button(root, text='Print', command=print_student)
+button_print.pack(pady=15)
 
 # connect to database and build environment
 conn = sqlite3.connect('Student.db')
@@ -61,8 +61,8 @@ def overview_student():
     print (overview)
 
 # new botton Overview
-botton_overview = tk.Button(root, text='Overview', command=overview_student)
-botton_overview.pack(pady=25)
+button_overview = tk.Button(root, text='Overview', command=overview_student)
+button_overview.pack(pady=25)
 
 def delete_student():
     student_id = entry_id.get()
@@ -72,6 +72,8 @@ def delete_student():
     print ('Following row is delete:', delete)
     conn.commit()
 
+button_delete = tk.Button(root, text='Delete', command=delete_student)
+button_delete.pack(pady=25)
 
 
 
